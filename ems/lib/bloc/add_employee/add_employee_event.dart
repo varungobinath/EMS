@@ -17,3 +17,5 @@ class AddEmployeeButtonPressed extends AddEmployeeEvent {
     required this.phone,
   });
 }
+
+class ClearAddEmployeeData extends AddEmployeeEvent {}

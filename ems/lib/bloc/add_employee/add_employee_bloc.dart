@@ -31,5 +31,9 @@ class AddEmployeeBloc extends Bloc<AddEmployeeEvent, AddEmployeeState> {
         emit(AddEmployeeFailure(e.toString()));
       }
     });
+
+    on<ClearAddEmployeeData>((event, emit) {
+      emit(AddEmployeeInitial());
+    });
   }
 }

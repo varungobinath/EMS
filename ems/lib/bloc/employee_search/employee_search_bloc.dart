@@ -10,6 +10,10 @@ part 'employee_search_state.dart';
 class EmployeeSearchBloc extends Bloc<EmployeeSearchEvent, EmployeeSearchState> {
   EmployeeSearchBloc() : super(EmployeeSearchInitial()) {
     on<SearchQueryChanged>(_onSearchQueryChanged);
+
+    on<ClearEmployeeSearchData>((event, emit) {
+      emit(EmployeeSearchInitial());
+    });
   }
 
   Future<void> _onSearchQueryChanged(

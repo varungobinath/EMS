@@ -29,5 +29,9 @@ class AddTaskBloc extends Bloc<AddTaskEvent, AddTaskState> {
         emit(AddTaskFailure(e.toString()));
       }
     });
+
+    on<ClearAddTaskData>((event, emit) {
+      emit(AddTaskInitial());
+    });
   }
 }

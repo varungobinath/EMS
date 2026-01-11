@@ -8,3 +8,5 @@ class SearchQueryChanged extends EmployeeSearchEvent {
 
   SearchQueryChanged(this.query);
 }
+
+class ClearEmployeeSearchData extends EmployeeSearchEvent {}

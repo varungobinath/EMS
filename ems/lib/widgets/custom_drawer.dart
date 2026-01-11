@@ -1,5 +1,9 @@
+import 'package:ems/bloc/add_employee/add_employee_bloc.dart';
+import 'package:ems/bloc/add_task/add_task_bloc.dart';
 import 'package:ems/bloc/employee_details/employee_bloc.dart';
+import 'package:ems/bloc/employee_details/employee_event.dart';
 import 'package:ems/bloc/employee_details/employee_state.dart';
+import 'package:ems/bloc/employee_search/employee_search_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -53,6 +57,12 @@ class CustomDrawer extends StatelessWidget {
                     style: TextStyle(color: Colors.red),
                   ),
                   onTap: () {
+                    context.read<EmployeeBloc>().add(ClearEmployeeData());
+                    context.read<AddEmployeeBloc>().add(ClearAddEmployeeData());
+                    context.read<AddTaskBloc>().add(ClearAddTaskData());
+                    context
+                        .read<EmployeeSearchBloc>()
+                        .add(ClearEmployeeSearchData());
                     Navigator.pop(context); // close drawer
                     context.pushReplacement('/'); // return to login page
                   },

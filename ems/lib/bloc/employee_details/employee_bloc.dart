@@ -28,5 +28,9 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
         emit(EmployeeLoaded(event.updatedData));
         }
     });
+
+    on<ClearEmployeeData>((event, emit) {
+      emit(EmployeeInitial());
+    });
   }
 }

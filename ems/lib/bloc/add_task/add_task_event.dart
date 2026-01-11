@@ -15,3 +15,5 @@ class AddTaskButtonPressed extends AddTaskEvent {
     required this.description,
   });
 }
+
+class ClearAddTaskData extends AddTaskEvent {}

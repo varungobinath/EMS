@@ -9,3 +9,5 @@ class UpdateEmployeeDetails extends EmployeeEvent {
   final Map<String, dynamic> updatedData;
   UpdateEmployeeDetails(this.updatedData);
 }
+
+class ClearEmployeeData extends EmployeeEvent {}
